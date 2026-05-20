@@ -1,0 +1,30 @@
+name: Validar Projetos
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar arquivos HTML
+        run: |
+          echo "Verificando projetos..."
+
+          find alunos -name "index.html"
+
+      - name: Verificar CSS
+        run: |
+          find alunos -name "style.css"
+
+      - name: Verificar JavaScript
+        run: |
+          find alunos -name "script.js"
+
+      - name: Finalizado
+        run: echo "Validação concluída!"
